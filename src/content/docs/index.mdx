@@ -1,0 +1,101 @@
+---
+title: Rattle Docs & Syntax Reference
+description: Official Rattle language API documentation, syntax specification, standard library docs, and language reference. Master Rattle lang with zero runtime overhead.
+head:
+  - tag: meta
+    attrs:
+      name: keywords
+      content: docs, syntax, lang, language, documentation, rattle docs, rattle syntax, rattle lang, rattle language, rattle documentation, api reference
+template: splash
+hero:
+  tagline: The official technical API reference, language documentation, and syntax specification for Rattle (Rattle Lang). Built for extreme performance, clean syntax, and verified safety.
+  actions:
+    - text: Browse Syntax & Docs
+      link: /syntax/core/
+      icon: right-arrow
+      variant: primary
+    - text: Interactive Playground on that.dev ↗
+      link: https://that.dev/learn/rattle
+      icon: external
+      variant: secondary
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+<div class="that-dev-banner">
+  <div>
+    <strong>🚀 Interactive Learning & Online Sandbox:</strong> Looking for step-by-step tutorials and browser-based code execution?
+  </div>
+  <div>
+    Interactive tutorials and instant cloud runtime clusters are exclusively powered by <a href="https://that.dev/learn/rattle" target="_blank" rel="noopener"><strong>that.dev/learn/rattle</strong></a>.
+  </div>
+  <a href="https://that.dev/learn/rattle" target="_blank" rel="noopener" class="that-dev-btn">
+    Run Rattle Code on that.dev ↗
+  </a>
+</div>
+
+## Language Documentation & Reference Hub
+
+<CardGrid stagger>
+  <Card title="Core Language Syntax" icon="pencil">
+    Comprehensive **syntax** guide covering data types, type inference, ownership patterns, pattern matching, and expressive control flow primitives.
+    
+    [Explore Core Syntax →](/syntax/core/)
+  </Card>
+
+  <Card title="Standard Library API" icon="open-book">
+    Authoritative **documentation** and function signatures for `std::core`, `std::net`, `std::fs`, and high-throughput async runtime primitives.
+    
+    [Read API Reference →](/reference/std-core/)
+  </Card>
+
+  <Card title="Control Flow & Pattern Matching" icon="setting">
+    Learn how **Rattle lang** implements expressive exhaustive match arms, algebraic error handling with `Result<T, E>`, and zero-cost iterators.
+    
+    [View Control Flow Specs →](/syntax/control-flow/)
+  </Card>
+
+  <Card title="Cloud Execution Sandbox" icon="rocket">
+    Jump into the interactive sandbox at `that.dev/learn/rattle` to compile and benchmark **Rattle language** snippets with zero setup.
+    
+    [Open that.dev Playground ↗](https://that.dev/learn/rattle)
+  </Card>
+</CardGrid>
+
+---
+
+## Quick Syntax Cheat Sheet
+
+Here is a glimpse of the **Rattle language syntax** showcasing its expressive, modern approach to type safety and concurrency:
+
+```rattle
+import std::net::http
+import std::async
+
+// Immutable by default, strong static typing with inference
+fn fetch_and_aggregate(endpoints: [String]) -> Result<[String], http::Error> {
+    let mut results: [String] = []
+
+    // Parallel async execution with zero data races
+    let tasks = endpoints.map(fn(url) => async.spawn(http::get(url)))
+
+    for task in tasks {
+        match task.await() {
+            Ok(response) => results.push(response.body),
+            Err(err)     => return Err(err),
+        }
+    }
+
+    Ok(results)
+}
+
+fn main() {
+    let targets = ["https://api.internal/v1", "https://api.internal/v2"]
+    match fetch_and_aggregate(targets) {
+        Ok(data) => println("Payload aggregated successfully: {data.len()} records"),
+        Err(e)   => eprintln("Operation failed: {e}"),
+    }
+}
+```
+
+> **Run this online**: You can paste and benchmark this snippet directly on [that.dev/learn/rattle](https://that.dev/learn/rattle).
