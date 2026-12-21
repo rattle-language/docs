@@ -10,10 +10,10 @@ export default defineConfig({
 			title: 'Rattle Docs',
 			description: 'Official API reference, syntax specification, and language documentation for Rattle.',
 			social: [
-				{ icon: 'github', label: 'GitHub', href: 'https://github.com/rattledev/rattle-docs' },
+				{ icon: 'github', label: 'GitHub', href: 'https://github.com/rattle-language/docs' },
 			],
 			editLink: {
-				baseUrl: 'https://github.com/rattledev/rattle-docs/edit/main/',
+				baseUrl: 'https://github.com/rattle-language/docs/edit/main/',
 			},
 			customCss: ['./src/styles/custom.css'],
 			sidebar: [

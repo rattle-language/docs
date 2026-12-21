@@ -13,8 +13,8 @@ Thank you for helping improve the Rattle language documentation!
 1. Fork the repository on GitHub.
 2. Clone your fork locally:
    ```bash
-   git clone https://github.com/<your-username>/rattle-docs.git
-   cd rattle-docs
+   git clone https://github.com/<your-username>/docs.git
+   cd docs
    ```
 3. Install dependencies:
    ```bash
