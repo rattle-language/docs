@@ -29,3 +29,6 @@ pnpm-debug.log*
 
 # Local backups
 legacy_backup/
+
+# Local checkout of the official upstream repository (reference only, not deployed)
+.upstream/

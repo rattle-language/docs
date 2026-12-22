@@ -1,64 +1,60 @@
 ---
 title: Rattle Docs & Syntax Reference
-description: Official Rattle language API documentation, syntax specification, standard library docs, and language reference. Master Rattle lang with zero runtime overhead.
+description: Community documentation for the Rattle language - syntax, contracts and proofs, standard library API reference, and how to build the compiler from source. Rattle is Anthropic's Rust-like, dependently typed language.
 head:
   - tag: meta
     attrs:
       name: keywords
-      content: docs, syntax, lang, language, documentation, rattle docs, rattle syntax, rattle lang, rattle language, rattle documentation, api reference
+      content: rattle docs, rattle syntax, rattle lang, rattle language, rattle documentation, rattle api reference, anthropic rattle, rattle contracts, rattle standard library
 template: splash
 hero:
-  tagline: The official technical API reference, language documentation, and syntax specification for Rattle (Rattle Lang). Built for extreme performance, clean syntax, and verified safety.
+  tagline: Community documentation for Rattle, the Rust-like, dependently typed language from Anthropic. Its compiler proves memory safety and, with contracts, functional correctness.
   actions:
     - text: Browse Syntax & Docs
       link: /syntax/core/
       icon: right-arrow
       variant: primary
-    - text: Interactive Playground on that.dev ↗
-      link: https://that.dev/learn/rattle
-      icon: external
+    - text: Build from Source
+      link: /guides/quickstart/
+      icon: rocket
       variant: secondary
+    - text: Official Repository ↗
+      link: https://github.com/anthropics/rattle
+      icon: external
+      variant: minimal
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
 
-<div class="that-dev-banner">
-  <div>
-    <strong>🚀 Interactive Learning & Online Sandbox:</strong> Looking for step-by-step tutorials and browser-based code execution?
-  </div>
-  <div>
-    Interactive tutorials and instant cloud runtime clusters are exclusively powered by <a href="https://that.dev/learn/rattle" target="_blank" rel="noopener"><strong>that.dev/learn/rattle</strong></a>.
-  </div>
-  <a href="https://that.dev/learn/rattle" target="_blank" rel="noopener" class="that-dev-btn">
-    Run Rattle Code on that.dev ↗
-  </a>
-</div>
+<Aside type="caution" title="Research preview">
+  Rattle is a research preview: it is not maintained, does not accept contributions, and has not been security audited. Its README says it should not be used for deployment, or for verifying untrusted or malicious code. Everything here is a snapshot of [`anthropics/rattle`](https://github.com/anthropics/rattle) on `main`, not an official specification.
+</Aside>
 
 ## Language Documentation & Reference Hub
 
 <CardGrid stagger>
   <Card title="Core Language Syntax" icon="pencil">
-    Comprehensive **syntax** guide covering data types, type inference, ownership patterns, pattern matching, and expressive control flow primitives.
-    
+    Variables, types, modules, and the rules that make Rattle different: operators that need proofs, linear types, and panics that abort.
+
     [Explore Core Syntax →](/syntax/core/)
   </Card>
 
-  <Card title="Standard Library API" icon="open-book">
-    Authoritative **documentation** and function signatures for `std::core`, `std::net`, `std::fs`, and high-throughput async runtime primitives.
-    
+  <Card title="Functions, Contracts & Closures" icon="open-book">
+    `requires` and `ensures` clauses written in AnTT, the `#[total]` and `#[never_panics]` attributes, and closures that carry contracts of their own.
+
+    [Read Functions & Contracts →](/syntax/functions/)
+  </Card>
+
+  <Card title="Threads, Locks & Async" icon="setting">
+    `std::thread`, levelled mutexes that rule out deadlocks, channels in the Rust dialect, and `async fn` with built-in pinning.
+
+    [View Concurrency →](/syntax/concurrency/)
+  </Card>
+
+  <Card title="Standard Library API" icon="document">
+    Signatures for `core`'s `Option` and `Result`, `std::net` (TCP and UDP), `std::fs`, and `core::future` with `std::task`.
+
     [Read API Reference →](/reference/std-core/)
-  </Card>
-
-  <Card title="Control Flow & Pattern Matching" icon="setting">
-    Learn how **Rattle lang** implements expressive exhaustive match arms, algebraic error handling with `Result<T, E>`, and zero-cost iterators.
-    
-    [View Control Flow Specs →](/syntax/control-flow/)
-  </Card>
-
-  <Card title="Cloud Execution Sandbox" icon="rocket">
-    Jump into the interactive sandbox at `that.dev/learn/rattle` to compile and benchmark **Rattle language** snippets with zero setup.
-    
-    [Open that.dev Playground ↗](https://that.dev/learn/rattle)
   </Card>
 </CardGrid>
 
@@ -66,36 +62,52 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
 
 ## Quick Syntax Cheat Sheet
 
-Here is a glimpse of the **Rattle language syntax** showcasing its expressive, modern approach to type safety and concurrency:
+Rattle looks like Rust. The difference is that wherever the type system cannot show that code is safe, the compiler asks for a proof, and you can use the same machinery to prove that the code is correct.
+
+A function with a contract, from [`tests/programs/separate/a/src/lib.rt`](https://github.com/anthropics/rattle/blob/main/rattle/tests/programs/separate/a/src/lib.rt):
 
 ```rattle
-import std::net::http
-import std::async
-
-// Immutable by default, strong static typing with inference
-fn fetch_and_aggregate(endpoints: [String]) -> Result<[String], http::Error> {
-    let mut results: [String] = []
-
-    // Parallel async execution with zero data races
-    let tasks = endpoints.map(fn(url) => async.spawn(http::get(url)))
-
-    for task in tasks {
-        match task.await() {
-            Ok(response) => results.push(response.body),
-            Err(err)     => return Err(err),
-        }
-    }
-
-    Ok(results)
-}
-
-fn main() {
-    let targets = ["https://api.internal/v1", "https://api.internal/v2"]
-    match fetch_and_aggregate(targets) {
-        Ok(data) => println("Payload aggregated successfully: {data.len()} records"),
-        Err(e)   => eprintln("Operation failed: {e}"),
-    }
+#[inline]
+#[total]
+pub fn max(x: u8, y: u8) -> u8
+    ensures { result ≡ specs.larger x y }
+{
+    if x < y { y } else { x }
 }
 ```
 
-> **Run this online**: You can paste and benchmark this snippet directly on [that.dev/learn/rattle](https://that.dev/learn/rattle).
+`specs.larger` is defined in the crate's `specs/Lib.antt`, in AnTT, the proof assistant that Rattle uses for contracts and proofs. AnTT applies functions without parentheses, so `specs.larger x y` reads like `specs::larger(x, y)`:
+
+```antt
+from Prim.Native.Nat use ℕ
+from native.Bool use ltb
+from std.Bool use cond
+
+abbrev pub larger : ℕ → ℕ → ℕ
+larger x y = cond (ltb x y) y x
+```
+
+The contract replaces a run-time check. This accessor of a `Vec`, quoted from the official README, has no bounds check, because each caller proves that the index is in bounds:
+
+```rattle
+#[total]
+pub fn at(&self, index: usize) -> &T
+    requires { index < length self.now }
+    ensures { specs.IsAt self.now index result.now }
+{
+    unsafe { &*self.buffer.as_ptr().add(index) }
+}
+```
+
+---
+
+## What to Expect
+
+- **No installer and no package manager.** The only supported target is x86-64 Linux, and the compiler is built from source with Bazel. There is no `curl … | bash`, no `rattle new`, and no `cargo`-style tool.
+- **No hosted playground is linked here.** The [quickstart](/guides/quickstart/) shows how to build the toolchain from source and run the official example programs.
+- **Two dialects.** Plain Rattle (`.rt` files) asks for proofs. The Rust dialect (`#![dialect(Rust)]` or a `.rs` file) lets you start from ordinary Rust and get memory safety proofs, often with no manual proof effort.
+- **An incomplete library.** Most of the standard library is proved safe but has no functional contracts yet, and it cannot start a process.
+
+---
+
+*Checked against `anthropics/rattle` `main` on 2026-12-22. See the official [guide](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md) and [reference](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md) for the full rules.*

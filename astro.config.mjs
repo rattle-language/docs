@@ -5,10 +5,17 @@ import starlight from '@astrojs/starlight';
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://rattle.page',
+	markdown: {
+		shikiConfig: {
+			// Rattle (both the plain .rt syntax and the #![dialect(Rust)] dialect) is
+			// Rust-like enough that the Rust grammar highlights it well.
+			langAlias: { rattle: 'rust', antt: 'txt' },
+		},
+	},
 	integrations: [
 		starlight({
 			title: 'Rattle Docs',
-			description: 'Official API reference, syntax specification, and language documentation for Rattle.',
+			description: 'Community documentation for the Rattle language: syntax, contracts and proofs, and standard library API reference.',
 			social: [
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/rattle-language/docs' },
 			],
@@ -21,25 +28,25 @@ export default defineConfig({
 					label: 'Getting Started',
 					items: [
 						{ label: 'Overview & Syntax Philosophy', slug: 'index' },
-						{ label: 'Quickstart & Installation', slug: 'guides/quickstart' },
+						{ label: 'Quickstart & Building from Source', slug: 'guides/quickstart' },
 					],
 				},
 				{
 					label: 'Language Syntax',
 					items: [
 						{ label: 'Core Syntax & Types', slug: 'syntax/core' },
-						{ label: 'Control Flow & Match', slug: 'syntax/control-flow' },
-						{ label: 'Functions & Closures', slug: 'syntax/functions' },
-						{ label: 'Memory & Concurrency', slug: 'syntax/concurrency' },
+						{ label: 'Control Flow & Pattern Matching', slug: 'syntax/control-flow' },
+						{ label: 'Functions, Contracts & Closures', slug: 'syntax/functions' },
+						{ label: 'Threads, Locks & Async', slug: 'syntax/concurrency' },
 					],
 				},
 				{
 					label: 'Standard Library API',
 					items: [
-						{ label: 'std::core', slug: 'reference/std-core' },
-						{ label: 'std::net (HTTP & Sockets)', slug: 'reference/std-net' },
+						{ label: 'core: Option & Result', slug: 'reference/std-core' },
+						{ label: 'std::net (TCP & UDP)', slug: 'reference/std-net' },
 						{ label: 'std::fs (File System)', slug: 'reference/std-fs' },
-						{ label: 'std::async (Coroutines)', slug: 'reference/std-async' },
+						{ label: 'async, Futures & Tasks', slug: 'reference/std-async' },
 					],
 				},
 			],

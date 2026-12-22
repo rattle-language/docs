@@ -34,4 +34,4 @@ Thank you for helping improve the Rattle language documentation!
 
 - **Code Blocks**: Always provide working snippets.
 - **Tone**: Keep explanations concise, practical, and beginner-accessible.
-- **Interactive Links**: Always direct cloud sandbox execution to `https://that.dev/learn/rattle`.
+- **Accuracy**: Keep code snippets in real Rattle syntax (plain `.rt` or `#![dialect(Rust)]`), checked against the official repository at [github.com/anthropics/rattle](https://github.com/anthropics/rattle). See [Reference Material](#-reference-material-official-upstream) for the local checkout used for verification.
