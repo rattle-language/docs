@@ -5,37 +5,6 @@ import starlight from '@astrojs/starlight';
 // https://astro.build/config
 const SITE = 'https://rattle.page';
 
-/**
- * Writes dist/sitemap.xml with every built page. Starlight already emits
- * sitemap-index.xml + sitemap-0.xml; this is a single-file sitemap that can be
- * pasted straight into Google Search Console.
- */
-function singleSitemap() {
-	return {
-		name: 'single-sitemap',
-		hooks: {
-			'astro:build:done': async ({ dir, pages }) => {
-				const { writeFile } = await import('node:fs/promises');
-				const lastmod = new Date().toISOString().slice(0, 10);
-				const locs = [...new Set(
-					pages
-						.map(({ pathname }) => pathname)
-						.filter((pathname) => !pathname.startsWith('404'))
-						.map((pathname) => new URL(pathname, SITE).href),
-				)].sort();
-				const body = [
-					'<?xml version="1.0" encoding="UTF-8"?>',
-					'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-					...locs.map((loc) => `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`),
-					'</urlset>',
-					'',
-				].join('\n');
-				await writeFile(new URL('sitemap.xml', dir), body, 'utf8');
-			},
-		},
-	};
-}
-
 export default defineConfig({
 	site: SITE,
 	markdown: {
@@ -46,7 +15,6 @@ export default defineConfig({
 		},
 	},
 	integrations: [
-		singleSitemap(),
 		starlight({
 			title: 'Rattle Docs',
 			description: 'Community documentation for the Rattle language: syntax, contracts and proofs, and standard library API reference.',
