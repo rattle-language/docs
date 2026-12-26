@@ -55,6 +55,7 @@ export default defineConfig({
 					label: 'Standard Library API',
 					items: [
 						{ label: 'core: Option & Result', slug: 'reference/std-core' },
+						{ label: 'core: Integers & ASCII', slug: 'reference/core-integers-ascii' },
 						{ label: 'std::io (Streams & Traits)', slug: 'reference/std-io' },
 						{ label: 'std::net (TCP & UDP)', slug: 'reference/std-net' },
 						{ label: 'std::fs (File System)', slug: 'reference/std-fs' },
