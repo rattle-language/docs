@@ -88,5 +88,14 @@
     "description": "Deep-dive comparison on how Rattle language contracts, compiler guarantees, and verification operate.",
     "url": "/docs/guides/faq/",
     "tags": ["faq", "architecture", "verification", "rust"]
+  },
+  {
+    "id": "rattle-lang-org",
+    "name": "Rattle Field Guide (rattle-lang.org)",
+    "category": "ecosystem",
+    "badge": "Field Guide",
+    "description": "Independent community field guide, tutorial, syntax cheatsheet, Rust/Lean/Verus comparison, install guide, and searchable ecosystem index for Rattle and AnTT.",
+    "url": "https://rattle-lang.org/",
+    "tags": ["guide", "tutorial", "cheatsheet", "ecosystem", "directory"]
   }
 ]
